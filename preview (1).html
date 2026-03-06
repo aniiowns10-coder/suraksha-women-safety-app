@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURAKSHA - Women Safety</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+text-align:center;
+padding:35px;
+box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+
+header h1{
+margin:0;
+font-size:32px;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 6px 20px rgba(0,0,0,0.4);
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.sos{
+background:#ff4757;
+color:white;
+}
+
+.police{
+background:#2ed573;
+color:white;
+}
+
+.fake{
+background:#3498db;
+color:white;
+}
+
+.loc{
+background:#f1c40f;
+}
+
+#locationBox{
+margin-top:15px;
+padding:10px;
+background:#0f172a;
+border-radius:8px;
+font-size:14px;
+}
+
+img{
+width:100%;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+ul{
+padding:0;
+list-style:none;
+}
+
+li{
+background:#111827;
+padding:10px;
+margin:6px 0;
+border-radius:6px;
+display:flex;
+justify-content:space-between;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛡️ SURAKSHA</h1>
+<p>Your Personal Safety Companion</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>🚨 Emergency</h3>
+
+<button class="sos" onclick="sendSOS()">SEND SOS ALERT</button>
+
+<button class="police" onclick="callPolice()">CALL POLICE</button>
+
+</div>
+
+<div class="card">
+
+<h3>📱 Escape Feature</h3>
+
+<button class="fake" onclick="fakeCall()">FAKE CALL</button>
+
+<button class="loc" onclick="getLocation()">GET MY LOCATION</button>
+
+<div id="locationBox"></div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1520975922071-a7f9c6a0c6fd">
+
+<h3>Emergency Numbers</h3>
+
+<ul>
+
+<li>Police <span>100</span></li>
+
+<li>Women Helpline <span>1091</span></li>
+
+<li>National Emergency <span>112</span></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<audio id="alarm">
+
+<source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">
+
+</audio>
+
+<script>
+
+function sendSOS(){
+
+let alarm=document.getElementById("alarm");
+
+alarm.play();
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(pos){
+
+let lat=pos.coords.latitude;
+
+let lon=pos.coords.longitude;
+
+let mapLink=`https://maps.google.com/?q=${lat},${lon}`;
+
+alert("🚨 SOS SENT!\n\nLocation:\n"+mapLink);
+
+});
+
+}else{
+
+alert("Location not supported");
+
+}
+
+}
+
+function callPolice(){
+
+if(confirm("Call Police?")){
+
+window.location.href="tel:100";
+
+}
+
+}
+
+function fakeCall(){
+
+setTimeout(()=>{
+
+alert("📲 Incoming Call\n\nMummy ❤️");
+
+},1500);
+
+}
+
+function getLocation(){
+
+let box=document.getElementById("locationBox");
+
+box.innerHTML="Fetching location...";
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(pos){
+
+box.innerHTML="Latitude: "+pos.coords.latitude+"<br>Longitude: "+pos.coords.longitude;
+
+});
+
+}else{
+
+box.innerHTML="Location not supported";
+
+}
+
+}
+
+let lastX,lastY,lastZ;
+
+window.addEventListener("devicemotion",function(e){
+
+let acc=e.accelerationIncludingGravity;
+
+if(lastX!=null){
+
+let delta=Math.abs(acc.x+acc.y+acc.z-lastX-lastY-lastZ);
+
+if(delta>30){
+
+sendSOS();
+
+}
+
+}
+
+lastX=acc.x;
+
+lastY=acc.y;
+
+lastZ=acc.z;
+
+});
+
+</script>
+
+</body>
+</html>
